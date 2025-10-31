@@ -1,0 +1,100 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "keybinds": {
+    "session_child_cycle": "shift+right",
+    "session_child_cycle_reverse": "shift+left",
+  },
+  "tui": {
+    "scroll_speed": 3
+  },
+  "layout": "stretch",
+  "mcp":{
+    "postgres": {
+      "type": "local",
+      "command": ["npx", "-y", "mcp-postgresql"],
+      "enabled": true,
+      "environment": {
+        "POSTGRES_USER": "postgres",
+        "POSTGRES_PASSWORD": "password",
+        "POSTGRES_HOST": "localhost",
+        "POSTGRES_PORT": "5431",
+        "POSTGRES_DB": "hairkatz_0_0_1"
+      },
+    },
+   "curlmcp": {
+    "type":"local",
+    "enabled": false,
+    "command":[ "npx","@modelcontextprotocol/server-fetch", "https://curlmcp.com/mcp"],
+    },
+    "sequential-thinking": {
+      "type": "local",
+      "command": [
+        "npx",
+        "-y",
+        "@modelcontextprotocol/server-sequential-thinking"
+      ]
+    },
+    "qdrant-hairkatz": {
+      "type": "local",
+      "enabled": true,
+      "command": ["uvx","mcp-server-qdrant"],
+      "environment": {
+        "QDRANT_URL": "http://localhost:6333",
+        "COLLECTION_NAME": "hairkatz-docs",
+        "EMBEDDING_PROVIDER": "fastembed",
+        "EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+        "TOOL_STORE_DESCRIPTION": "Store code snippets with descriptions for hairkatz project. The 'information' parameter should contain a natural language description of what the code does, while the actual code should be included in the 'metadata' parameter as a 'code' property.",
+        "TOOL_FIND_DESCRIPTION": "Search for relevant code snippets using natural language, specific for hairkatz project. The 'query' parameter should describe the functionality you're looking for."
+      }
+    },
+    "qdrant-go-packages": {
+      "type": "local",
+      "enabled": true,
+      "command": ["uvx","mcp-server-qdrant"],
+      "environment": {
+        "QDRANT_URL": "http://localhost:6333",
+        "COLLECTION_NAME": "golang-pkg-docs",
+        "EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+        "EMBEDDING_PROVIDER": "fastembed",
+        "TOOL_STORE_DESCRIPTION": "Store code snippets with descriptions for golang packages. The 'information'(string) parameter should contain a natural language description of what the code does, while the actual code should be included in the 'metadata'(JSON) parameter as a 'code' property.",
+        "TOOL_FIND_DESCRIPTION": "Search for relevant code snippets using natural language, specific for golang packages. The 'query' parameter should describe the functionality you're looking for."
+      }
+    },
+    "qdrant-general": {
+      "type": "local",
+      "enabled": true,
+      "command": ["uvx","mcp-server-qdrant"],
+      "environment": {
+        "QDRANT_URL": "http://localhost:6333",
+        "EMBEDDING_MODEL": "sentence-transformers/all-MiniLM-L6-v2",
+        "EMBEDDING_PROVIDER": "fastembed",
+        "TOOL_STORE_DESCRIPTION": "Store code snippets with descriptions. The 'information'(String) parameter should contain a natural language description of what the code does, while the actual code should be included in the 'metadata'(JSON) parameter as a 'code' property, 'collection_name'(String) parameter should Name of the collection to store the information in and should be set in AI promt or context.",
+        "TOOL_FIND_DESCRIPTION": "Search for relevant code snippets using natural language. The 'query'(string) parameter should describe the functionality you're looking for, 'collection_name'(string) should be Name of the collection to collect the information in and should be set in AI promt or context."
+      }
+    },
+    "context7": {
+        "type": "local",
+        "command": ["npx","-y", "@upstash/context7-mcp"],
+        "enabled": true
+    },
+    "gibrun": {
+      "type": "local",
+      "enabled": true,
+      "command": ["node","/Users/iturban/development/mcp/gibRun/build/index.js"],
+    }
+  },
+   "provider": {
+    "ollama": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "Ollama (local)",
+      "options": {
+        "baseURL": "http://urbangroup.id:11434/v1"
+      },
+      "models": {
+        "gpt-oss:120b": {
+          "name": "Gpt OSS 120B",
+        }
+      }
+    }
+  }
+}
